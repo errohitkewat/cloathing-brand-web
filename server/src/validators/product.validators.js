@@ -35,7 +35,7 @@ export const createProductValidator = [
         .isArray({ min: 1 }).withMessage("Each variant must have at least one size").bail(),
 
     body("variants.*.sizes.*.size")
-        .exists().withMessage("Size si required").bail()
+        .exists().withMessage("Size is required").bail()
         .isIn(["XS", "S", "M", "L", "XL", "XXL"]).withMessage("Invalid product size"),
 
     body("variants.*.sizes.*.stock")
@@ -99,4 +99,5 @@ export const createProductValidator = [
         });
     }),
 ];
+
 

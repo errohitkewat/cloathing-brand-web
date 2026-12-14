@@ -1,4 +1,7 @@
 import { Router } from "express";
+import { authenticateUser } from "../middleware/authenticateUser.js";
+import { validateSeller } from "../middleware/ValidateSeller.js";
+
 
 const router = Router();
 
@@ -18,7 +21,7 @@ const router = Router();
     "isFeatured": true
   }
 */
-router.post("/create",);
+router.post("/create", authenticateUser, validateSeller, );
 
 
 export default router
