@@ -18,7 +18,7 @@ export const createProductValidator = [
 
     body("price.amount")
         .exists().withMessage("Price amount is required").bail()
-        .isFloat({ min: 0 }).withMessage("price must be a non-negative number").toFloat(),
+        .isFloat({ min: 0 }).withMessage("price must be a non-negative number"),
 
     body("price.currency")
         .optional()

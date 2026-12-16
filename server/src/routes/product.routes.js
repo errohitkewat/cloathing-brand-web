@@ -4,12 +4,14 @@ import { validateSeller } from "../middleware/ValidateSeller.js";
 import { createProductController } from "../controllers/product.controllers.js";
 import multer from "multer";
 import parseProductData from "../middleware/parseProductData.js";
+import { createProductValidator } from "../validators/product.validators.js";
+import { validateRequest } from "../middleware/validate.js";
 
 
 const upload = multer({
     storage: multer.memoryStorage(),
     limits: {
-        fileSize: 1 * 1024 * 1024,
+        fileSize: 5 * 1024 * 1024,
         files: 10,
         fields: 50,
     },
@@ -42,7 +44,18 @@ const router = Router();
     "isFeatured": true
   }
 */
-router.post("/", authenticateUser, validateSeller, upload.any(), parseProductData, createProductController);
+router.post(
+    "/",
+    authenticateUser,
+    validateSeller,
+    upload.any(),
+    parseProductData,
+    createProductValidator,
+    validateRequest,
+    createProductController
+);
 
 
 export default router;
+
+
