@@ -1,7 +1,13 @@
 import { Router } from "express";
 import { authenticateUser } from "../middleware/authenticateUser.js";
 import { validateSeller } from "../middleware/ValidateSeller.js";
+import { createProductController } from "../controllers/product.controllers.js";
+import multer from "multer";
 
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+});
 
 const router = Router();
 
@@ -21,8 +27,7 @@ const router = Router();
     "isFeatured": true
   }
 */
-router.post("/create", authenticateUser, validateSeller, );
+router.post("/create", authenticateUser, validateSeller, upload.any(), createProductController);
 
 
-export default router
-
+export default router;

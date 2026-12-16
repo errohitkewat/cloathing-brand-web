@@ -42,9 +42,9 @@ export const createProductValidator = [
         .optional()
         .isInt({ min: 0 }).withMessage("Stock must be non negative number").toInt(),
 
-    body("category")
-        .exists().withMessage("Category is required").bail()
-        .custom(value => mongoose.isValidObjectId(value)).withMessage("Invalid category ID"),
+    // body("category")
+    //     .exists().withMessage("Category is required").bail()
+    //     .custom(value => mongoose.isValidObjectId(value)).withMessage("Invalid category ID"),
 
     body("material")
         .optional()
