@@ -1,5 +1,12 @@
 import mongoose from "mongoose";
 
+
+const imageSchema = new mongoose.Schema({
+    url: { type: String, required: true, trim: true },
+    fileId: { type: String, required: true },
+}, { _id: false });
+
+
 const productSchema = new mongoose.Schema({
     title: {
         type: String,
@@ -19,10 +26,7 @@ const productSchema = new mongoose.Schema({
 
     images: {
         type: [
-            {
-                type: String,
-                trim: true,
-            }
+            imageSchema,
         ],
         validate: [
             {
@@ -72,10 +76,7 @@ const productSchema = new mongoose.Schema({
                 }
             ],
             images: [
-                {
-                    type: String,
-                    trim: true,
-                }
+                imageSchema,
             ],
         }
     ],
