@@ -10,6 +10,8 @@ app.use(express.json());
 app.use(cookieParser());
 
 
+
+// Health Check of server API 
 app.get("/api/health", (req, res) => { 
     res.json({
         success: true,
@@ -18,12 +20,16 @@ app.get("/api/health", (req, res) => {
 })
 
 
+
 // auth apis
 app.use("/api/auth", authRoutes);
+
 //public product apis
 app.use("/api/products", productRoutes);
+
 // seller product apis
 app.use("/api/seller/products", sellerProductRoutes);
+
 
 
 export default app;
