@@ -2,8 +2,10 @@ import { createHash } from "node:crypto";
 import { deleteImage, uploadImage } from "../../services/storage.service.js";
 import ProductModel from "../models/product.model.js";
 
+
 const pick = ({ url, fileId }) => ({ url, fileId });
 
+// Create Product Controller 
 export const createProductController = async (req, res, next) => {
     let uploaded = [];
 
@@ -51,4 +53,25 @@ export const createProductController = async (req, res, next) => {
 
         next(error);
     }
-};
+}; 
+
+
+
+export const getAllProducts = async (req, res) => { 
+    try {
+        const products = await ProductModel.find({ isActive: true });
+
+        res.status(200).json({
+            success: true,
+            message: "Products fetched successfully",
+            products,
+        })
+    }
+    catch (error) {
+        return req.status(500).json({
+            message: "Internal server error",
+            success: false,
+            error: error.message,
+        })
+    }
+}
