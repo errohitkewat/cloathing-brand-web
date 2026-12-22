@@ -1,13 +1,13 @@
 import mongoose from "mongoose";
 
 const cartItemSchema = new mongoose.Schema({
-    product: {
+    productId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Product",
         required: true,
     },
 
-    variant: {
+    variantId: {
         type: mongoose.Schema.Types.ObjectId,
         required: true,
     },

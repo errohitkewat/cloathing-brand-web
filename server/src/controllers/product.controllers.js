@@ -79,12 +79,3 @@ export const getAllProducts = async (req, res) => {
 
 
 
-// Add to cart api
-export const addToCart = async (req, res) => { 
-    try {
-        
-    }
-    catch (error) {
-        
-    }
-}
