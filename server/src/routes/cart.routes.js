@@ -2,7 +2,7 @@ import { Router } from "express";
 import { cartItemValidator } from "../validators/cart.validators.js";
 import { validateRequest } from "../middleware/validate.js";
 import { authenticateUser } from "../middleware/authenticateUser.js";
-import { addToCart } from "../controllers/cart.controllers.js";
+import { addToCart, getCart } from "../controllers/cart.controllers.js";
 
 const router = Router();
 
@@ -11,9 +11,19 @@ const router = Router();
   route - /api/cart/add
   access - protected ( Only loggedIn user can access this api )
   req.body - { productId, variantId, size, quantity }
-  req.headers - { userId, role }
+  req.headers - accessToken
 */
 router.post("/add", authenticateUser, cartItemValidator, validateRequest, addToCart);
+
+
+
+/* 
+  method - GET
+  route - /api/cart/
+  access - protected { only loggedIn user can access his cart }
+  req.headers - accessToken
+*/
+router.get("/", authenticateUser, getCart);
 
 
 export default router;
