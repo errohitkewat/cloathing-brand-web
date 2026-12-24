@@ -57,8 +57,29 @@ export const createProductController = async (req, res, next) => {
 }; 
 
 
-// Get all Products controller for user
+// Get all published or unpublished products controller for seller
 export const getAllProducts = async (req, res) => { 
+    try {
+        const products = await ProductModel.find();
+
+        res.status(200).json({
+            success: true,
+            message: "Products fetched successfully",
+            products,
+        })
+    }
+    catch (error) {
+        return req.status(500).json({
+            message: "Internal server error",
+            success: false,
+            error: error.message,
+        })
+    }
+}
+
+
+// Get all Products controller for user
+export const getPublishedProducts = async (req, res) => { 
     try {
         const products = await ProductModel.find({ isActive: true });
 

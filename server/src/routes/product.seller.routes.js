@@ -7,6 +7,7 @@ import { createProductValidator, publishProductValidator, unpublishProductValida
 import { validateRequest } from "../middleware/validate.js";
 import {
     createProductController,
+    getAllProducts,
     publishProduct,
     unpublishProduct,
 } from "../controllers/product.controllers.js";
@@ -59,6 +60,22 @@ router.post(
     createProductValidator,
     validateRequest,
     createProductController
+);
+
+
+
+
+/* 
+  method - GET
+  route -  /api/seller/products/
+  description - get all products including unpublished or published all
+  access - seller
+*/
+router.get(
+    "/",
+    authenticateUser,
+    validateSeller,
+    getAllProducts
 );
 
 

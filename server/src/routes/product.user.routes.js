@@ -1,7 +1,6 @@
 import { Router } from "express";
-import {
-    getAllProducts
-} from "../controllers/product.controllers.js";
+import { getPublishedProducts } from "../controllers/product.controllers.js";
+
 
 
 const router = Router();
@@ -13,7 +12,7 @@ const router = Router();
   access -> user
   description -> Returns all the Active products 
  */
-router.get("/", getAllProducts);
+router.get("/", getPublishedProducts);
 
 
 
