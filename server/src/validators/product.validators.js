@@ -1,4 +1,4 @@
-import { body } from "express-validator";
+import { body, param } from "express-validator";
 import mongoose from "mongoose";
 
 export const createProductValidator = [
@@ -101,3 +101,20 @@ export const createProductValidator = [
 ];
 
 
+
+
+// Publish product validator: to validate the product id that will come in params
+export const publishProductValidator = [
+    param("id")
+        .exists({ values: "falsy" }).withMessage("Product id is required").bail()
+        .isMongoId().withMessage("Product id must be a valid mongo Id"),
+]
+
+
+
+// unpublish product validator: to validate the product id that will come in params
+export const unpublishProductValidator = [
+    param("id")
+        .exists({ values: "falsy" }).withMessage("Product id is required").bail()
+        .isMongoId().withMessage("Product id must be a valid mongo Id"),
+]

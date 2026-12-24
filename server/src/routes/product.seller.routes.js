@@ -3,10 +3,12 @@ import multer from "multer";
 import { authenticateUser } from "../middleware/authenticateUser.js";
 import { validateSeller } from "../middleware/ValidateSeller.js";
 import parseProductData from "../middleware/parseProductData.js";
-import { createProductValidator } from "../validators/product.validators.js";
+import { createProductValidator, publishProductValidator, unpublishProductValidator } from "../validators/product.validators.js";
 import { validateRequest } from "../middleware/validate.js";
 import {
     createProductController,
+    publishProduct,
+    unpublishProduct,
 } from "../controllers/product.controllers.js";
 
 
@@ -61,4 +63,48 @@ router.post(
 
 
 
+
+/* 
+  method - PATCH
+  route - /api/seller/products/publish/:id
+  description - Publish a product by its id
+  access - seller
+*/
+router.patch(
+    "/publish/:id",
+    authenticateUser,
+    validateSeller,
+    publishProductValidator,
+    validateRequest,
+    publishProduct
+);
+
+
+
+
+
+/* 
+  method - PATCH
+  route - /api/seller/products/unpublish/:id
+  description - Unpublish a product by its id
+  access - seller
+*/
+router.patch(
+    "/unpublish/:id",
+    authenticateUser,
+    validateSeller,
+    unpublishProductValidator,
+    validateRequest,
+    unpublishProduct
+);
+
+
+
+
+
+
+
+
 export default router;
+
+

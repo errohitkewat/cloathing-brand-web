@@ -6,7 +6,7 @@ import ProductModel from "../models/product.model.js";
 const pick = ({ url, fileId }) => ({ url, fileId });
 
 
-// Create Product Controller 
+// Create Product Controller - seller api
 export const createProductController = async (req, res, next) => {
     let uploaded = [];
 
@@ -79,3 +79,70 @@ export const getAllProducts = async (req, res) => {
 
 
 
+// publish product controller - seller api
+export const publishProduct = async (req, res) => { 
+    try {
+        const id = req.params.id; 
+
+        const product = await ProductModel.findById(id);
+
+        if (!product) { 
+            return res.status(404).json({
+                success: false,
+                message: "Product not found",
+            })
+        }
+
+        await ProductModel.findByIdAndUpdate(id, {
+            isActive: true,
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Product published successfully",
+        })
+    }
+    catch (error) {
+        console.log(error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error",
+        })
+    }
+}
+
+
+
+// Unpublish product controller - seller api
+export const unpublishProduct = async (req, res) => { 
+    try {
+        const id = req.params.id; 
+
+        const product = await ProductModel.findById(id);
+
+        if (!product) { 
+            return res.status(404).json({
+                success: false,
+                message: "Product not found",
+            })
+        }
+
+        await ProductModel.findByIdAndUpdate(id, {
+            isActive: false,
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Product unpublished successfully",
+        })
+    }
+    catch (error) {
+        console.log(error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error",
+        })
+    }
+}
