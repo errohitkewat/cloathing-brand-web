@@ -4,7 +4,7 @@ import authRoutes from "../routes/auth.routes.js";
 import productRoutes from "../routes/user.product.routes.js";
 import sellerProductRoutes from "../routes/seller.product.routes.js";
 import cartRoutes from "../routes/cart.routes.js";
-
+import userRoutes from "../routes/user.routes.js";
 
 
 const app = express()
@@ -25,6 +25,9 @@ app.get("/api/health", (req, res) => {
 
 // auth apis
 app.use("/api/auth", authRoutes);
+
+// User apis
+app.use("/api/user", userRoutes);
 
 //public product apis
 app.use("/api/products", productRoutes);

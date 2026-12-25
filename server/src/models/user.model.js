@@ -47,7 +47,22 @@ const userSchema = new mongoose.Schema({
     refreshToken: {
         type: String,
         select: false
-    }
+    },
+
+    address: {
+        street: { type: String, trim: true },
+        city: { type: String, trim: true },
+        state: { type: String, trim: true },
+        pincode: {
+            type: String,
+            match: [/^[1-9]\d{5}$/, "Please enter a valid pincode"]
+        }
+    },
+
+    avatar: {
+        url: { type: String, default: "" },
+        fileId: { type: String, default: "" }
+    },
 
 }, { timestamps: true });
 
