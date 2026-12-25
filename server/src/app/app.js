@@ -1,8 +1,8 @@
 import express from "express";
-import authRoutes from "../routes/auth.routes.js";
 import cookieParser from "cookie-parser";
-import productRoutes from "../routes/product.user.routes.js";
-import sellerProductRoutes from "../routes/product.seller.routes.js";
+import authRoutes from "../routes/auth.routes.js";
+import productRoutes from "../routes/user.product.routes.js";
+import sellerProductRoutes from "../routes/seller.product.routes.js";
 import cartRoutes from "../routes/cart.routes.js";
 
 

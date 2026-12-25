@@ -10,7 +10,7 @@ import {
     getAllProducts,
     publishProduct,
     unpublishProduct,
-} from "../controllers/product.controllers.js";
+} from "../controllers/seller.product.controllers.js";
 
 
 const upload = multer({
