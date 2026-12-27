@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getPublishedProducts } from "../controllers/user.product.controllers.js";
+import { getPublishedProducts, getSinglePublishedProduct } from "../controllers/user.product.controllers.js";
 
 
 
