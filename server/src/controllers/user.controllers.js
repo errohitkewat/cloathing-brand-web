@@ -1,3 +1,4 @@
+import { deleteImage, uploadImage } from "../../services/storage.service.js";
 import UserModel from "../models/user.model.js";
 
 
@@ -93,3 +94,66 @@ export const updateUserProfile = async (req, res) => {
         })
     }
 }
+
+
+
+
+
+export const updateAvatar = async (req, res) => { 
+    let uploaded;
+
+    try {
+        const { id } = req.user;
+        const avatarImg = req.file;
+
+
+        if (!avatarImg) { 
+            return res.status(400).json({
+                success: false,
+                message: "Please select a photo",
+            })
+        }
+
+        const user = await UserModel.findById(id);
+
+        if (!user) { 
+            return res.status(404).json({
+                success: false,
+                message: "User not found",
+            })
+        }
+
+        const oldFileId = user.avatar?.fileId;
+
+        uploaded = await uploadImage(avatarImg, "/clothing-brand/avatars");
+
+        const updatedUser = await UserModel.findByIdAndUpdate(id, {
+            $set: {
+                avatar: uploaded,
+            }
+        }, {
+            returnDocument: "after",
+        });
+
+        if (oldFileId) { 
+            deleteImage(oldFileId).catch(console.error);
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Avatar updated successfully",
+            avatar: updatedUser.avatar,
+        })
+    }
+    catch (error) {
+        if (uploaded) { 
+            await deleteImage(uploaded.fileId).catch(console.error);
+        }
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error",
+        })
+    }
+}
+
