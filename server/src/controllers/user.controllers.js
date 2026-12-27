@@ -1,5 +1,7 @@
 import UserModel from "../models/user.model.js";
 
+
+// Update user address controller
 export const updateAddress = async (req, res) => { 
     try {
         const { street, city, state, pincode } = req.body;
@@ -44,3 +46,50 @@ export const updateAddress = async (req, res) => {
 }
 
 
+
+// update User profile name and phone controller 
+export const updateUserProfile = async (req, res) => { 
+    try {
+        const { name, phone } = req.body;
+        const { id } = req.user;
+
+        const updates = {};
+        if (name !== undefined) updates.name = name;
+        if (phone !== undefined) updates.phone = phone;
+
+        if (Object.keys(updates).length === 0) { 
+            return res.status(400).json({
+                success: false,
+                message: "Nothing to update",
+            })
+        }
+
+        const user = await UserModel.findByIdAndUpdate(
+            id,
+            { $set: updates },
+            {
+                returnDocument: "after",
+                runValidators: true,
+            }
+        );
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found",
+            });
+        }
+
+        return res.status(201).json({
+            success: true,
+            message: "Profile updated successfully",
+            user: user,
+        })
+    }
+    catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error",
+        })
+    }
+}

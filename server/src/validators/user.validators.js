@@ -27,3 +27,18 @@ export const updateAddressValidator = [
         .matches(/^[1-9]\d{5}$/).withMessage("Please enter a valid pincode"),
 ]
 
+
+
+export const updateUserProfileValidator = [
+    body("name")
+        .optional()
+        .isString().withMessage("Name must be a String").bail()
+        .trim()
+        .isLength({ min: 2, max: 50 }).withMessage("Name must be between 2 - 50 characters long"),
+
+    body("phone")
+        .optional()
+        .isString().withMessage("Phone must be a string").bail()
+        .trim()
+        .matches(/^[6-9]\d{9}$/).withMessage("Please enter a valid indian phone number"),
+]
