@@ -168,3 +168,77 @@ export const getCart = async (req, res) => {
         });
     }
 }
+
+
+
+
+export const updateCatItemQuantity = async (req, res) => { 
+    try {
+        const { quantity } = req.body;
+        const itemId = req.params.itemId;
+        const { id } = req.user
+
+        const cart = await CartModel.findOne({ user: id });
+        const item = cart?.products.id(itemId);
+
+        if (!item) { 
+            return req.status(404).json({
+                success: false,
+                message: "Item not found in cart",
+            })
+        }
+
+        const product = await ProductModel.findById(item.productId);
+        const variant = product?.variants.id(item.variantId);
+        const stock = variant?.sizes.find(s => s.size === item.size)?.stock;
+
+        if (stock === undefined) { 
+            return res.status(404).json({
+                success: false,
+                message: "Product is no longer available",
+            })
+        }
+
+        if (quantity > stock) { 
+            return res.status(400).json({
+                success: false,
+                message: stock === 0 ? "Out of stock" : `Only ${stock} left in stock`,
+            })
+        }
+
+        const updatedCart = await CartModel.findOneAndUpdate(
+            {
+                user: id, "products._id": itemId
+            },
+            {
+                $set: {
+                    "products.$.quantity": quantity,
+                }
+            },
+            {
+                returnDocument: "after",
+                runValidators: true,
+            }
+        );
+
+        if (!updatedCart) { 
+            return res.status(404).json({
+                success: false,
+                message: "Item not found in cart",
+            })
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Cart updated",
+            cart: updatedCart,
+        })
+    }
+    catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error",
+        });
+    }
+}

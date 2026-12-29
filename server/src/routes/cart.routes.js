@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { cartItemValidator } from "../validators/cart.validators.js";
+import { cartItemValidator, updateCartItemValidator } from "../validators/cart.validators.js";
 import { validateRequest } from "../middleware/validate.js";
 import { authenticateUser } from "../middleware/authenticateUser.js";
-import { addToCart, getCart } from "../controllers/cart.controllers.js";
+import { addToCart, getCart, updateCatItemQuantity } from "../controllers/cart.controllers.js";
 
 const router = Router();
 
@@ -24,6 +24,17 @@ router.post("/add", authenticateUser, cartItemValidator, validateRequest, addToC
   req.headers - accessToken
 */
 router.get("/", authenticateUser, getCart);
+
+
+
+/* 
+  method - PATCH
+  route - /api/cart/item/:itemId
+  access - protected { only loggedIn user can access his cart }
+  req.params - cart item id
+  description - this api will be used to update quantity of cart item.
+*/
+router.patch("/items/:itemId", authenticateUser, updateCartItemValidator, validateRequest, updateCatItemQuantity);
 
 
 export default router;
