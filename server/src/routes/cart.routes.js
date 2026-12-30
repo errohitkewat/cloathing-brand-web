@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { cartItemValidator, updateCartItemValidator } from "../validators/cart.validators.js";
+import { cartItemValidator, deleteCartItemValidator, updateCartItemValidator } from "../validators/cart.validators.js";
 import { validateRequest } from "../middleware/validate.js";
 import { authenticateUser } from "../middleware/authenticateUser.js";
-import { addToCart, getCart, updateCatItemQuantity } from "../controllers/cart.controllers.js";
+import { addToCart, deleteCartItem, getCart, updateCatItemQuantity } from "../controllers/cart.controllers.js";
 
 const router = Router();
 
@@ -35,6 +35,11 @@ router.get("/", authenticateUser, getCart);
   description - this api will be used to update quantity of cart item.
 */
 router.patch("/items/:itemId", authenticateUser, updateCartItemValidator, validateRequest, updateCatItemQuantity);
+
+
+
+
+router.delete("/items/:itemId", authenticateUser, deleteCartItemValidator, validateRequest, deleteCartItem);
 
 
 export default router;

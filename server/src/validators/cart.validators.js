@@ -31,3 +31,11 @@ export const updateCartItemValidator = [
         .exists().withMessage("Quantity is required").bail()
         .isInt({ min: 1, max: 10 }).withMessage("Quantity must be between 1 and 10"),
 ]
+
+
+
+
+export const deleteCartItemValidator = [
+    param("itemId")
+        .isMongoId().withMessage("Invalid cart item id"),
+]

@@ -242,3 +242,38 @@ export const updateCatItemQuantity = async (req, res) => {
         });
     }
 }
+
+
+
+
+export const deleteCartItem = async (req, res) => { 
+    try {
+        const itemId = req.params.itemId;
+        const { id } = req.user;
+
+        const cart = await CartModel.findOneAndUpdate(
+            { user: id, "products._id": itemId },
+            { $pull: { products: { _id: itemId } } },
+            { returnDocument: "after", runValidators: true }
+        )
+
+        if (!cart) { 
+            return res.status(404).json({
+                success: false,
+                message: "Item not found in cart",
+            })
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Items removed from cart",
+            cart,
+        })
+    }
+    catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+}
